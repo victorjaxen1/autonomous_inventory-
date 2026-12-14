@@ -8,7 +8,10 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
+      - name: Check which Android plugin versions exist
+        run: |
+          curl -s https://dl.google.com/android/maven2/com/android/library/com.android.library.gradle.plugin/maven-metadata.xml | grep -oE '<version>9\.[0-9.]+</version>' | tail -12
       - name: Locate project and Gradle
         run: |
           for z in *.zip; do [ -f "$z" ] && unzip -q -o "$z" -d unzipped; done
