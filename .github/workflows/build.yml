@@ -11,7 +11,7 @@ jobs:
           java-version: 17
       - name: Locate project and Gradle
         run: |
-                    for z in *.zip; do [ -f "$z" ] && unzip -q -o "$z" -d unzipped; done
+          for z in *.zip; do [ -f "$z" ] && unzip -q -o "$z" -d unzipped; done
           SETTINGS=$(find . -maxdepth 5 -name 'settings.gradle*' -not -path './.git/*' -not -path '*/__MACOSX/*' | head -1)
           if [ -z "$SETTINGS" ]; then echo "::error::No settings.gradle found - project files are not in this repo"; ls -R | head -60; exit 1; fi
           DIR=$(dirname "$SETTINGS"); echo "PROJ=$DIR" >> $GITHUB_ENV
